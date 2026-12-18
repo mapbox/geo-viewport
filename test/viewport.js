@@ -115,3 +115,10 @@ test('viewport for float zooms', function(t) {
 
     t.end();
 });
+
+test('wrapped and unwrapped antimeridian bounds give the same viewport', function(t) {
+    var wrapped = viewport.viewport([175, -5, -170, 5], [300, 200], 0, 20, 512, true, true);
+    var unwrapped = viewport.viewport([175, -5, 190, 5], [300, 200], 0, 20, 512, true, true);
+    t.same(wrapped, unwrapped);
+    t.end();
+});

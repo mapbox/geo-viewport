@@ -37,7 +37,9 @@ function viewport(bounds, dimensions, minzoom, maxzoom, tileSize, allowFloat, al
     var merc = fetchMerc(tileSize, allowAntiMeridian);
     var base = maxzoom;
     var bl = merc.px([bounds[0], bounds[1]], base);
-    var tr = merc.px([bounds[2], bounds[3]], base);
+    var east = bounds[2];
+    if (allowAntiMeridian && east < bounds[0]) east += 360;
+    var tr = merc.px([east, bounds[3]], base);
     var width = tr[0] - bl[0];
     var height = bl[1] - tr[1];
     var centerPixelX = bl[0] + (width / 2);
